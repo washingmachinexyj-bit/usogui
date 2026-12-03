@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嘘喰い · 对局集</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap');
+
+:root{
+  --bg:#08080a;
+  --panel:#121216;
+  --panel2:#17171d;
+  --line:#2b2b35;
+  --txt:#e9e5dd;
+  --dim:#948f85;
+  --gold:#c9a227;
+  --blood:#9c1c1c;
+  --ink:#5a6470;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 50% -180px, #1d1810 0%, transparent 70%),
+    radial-gradient(700px 400px at 100% 100%, #120e0e 0%, transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Serif SC","Songti SC",serif;
+  letter-spacing:.02em;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:12px;letter-spacing:.6em;color:var(--gold);opacity:.85}
+h1{font-size:30px;margin:6px 0 2px;font-weight:900;letter-spacing:.12em}
+h2{font-size:16px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:0 0 10px}
+.sub{color:var(--dim);font-size:13px;line-height:1.8}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+.btn{
+  display:inline-block;border:1px solid #3b3524;background:#17140d;color:var(--gold);
+  padding:9px 18px;font-size:13px;letter-spacing:.15em;cursor:pointer;
+  font-family:inherit;transition:.18s;border-radius:2px;
+}
+.btn:hover{background:#231d10;border-color:var(--gold)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--txt);border-color:#4a4a58}
+
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+
+/* ---------- 首页 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+.tile{
+  position:relative;border:1px solid var(--line);background:var(--panel);
+  padding:22px 20px 18px;overflow:hidden;transition:.2s;border-radius:3px;
+}
+.tile:hover{border-color:#4a3f22;transform:translateY(-2px)}
+.tile .no{position:absolute;right:14px;top:8px;font-size:44px;color:#1e1e24;font-weight:900}
+.tile h3{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.tile .jp{font-size:11px;color:var(--gold);letter-spacing:.25em;margin-bottom:10px}
+.tile p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.85}
+.tile .go{margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:.2em}
+
+.portraits{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.portraits figure{
+  margin:0;width:112px;height:150px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#191920,#0d0d10);
+}
+.portraits img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(.75) contrast(1.1);opacity:.9}
+.portraits figcaption{
+  position:absolute;left:0;right:0;bottom:0;font-size:10.5px;padding:14px 6px 5px;
+  background:linear-gradient(transparent,#000000cc);letter-spacing:.12em;text-align:center;
+}
+.portraits .fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#232330;
+}
+
+/* ---------- 通用游戏页 ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.meters{display:flex;gap:10px}
+.meter{border:1px solid var(--line);padding:7px 12px;min-width:120px;background:var(--panel)}
+.meter .k{font-size:10px;color:var(--dim);letter-spacing:.25em}
+.meter .v{font-size:20px;font-weight:900;letter-spacing:.05em}
+.meter.bad{border-color:#5a2020}
+.meter.bad .v{color:#d24a4a}
+
+.board{background:var(--panel);border:1px solid var(--line);padding:18px;margin-top:18px;border-radius:3px}
+.hand{display:flex;gap:8px;flex-wrap:wrap;min-height:96px;align-items:center}
+.card{
+  width:62px;height:92px;border-radius:4px;position:relative;
+  background:linear-gradient(160deg,#f5f1e6,#d9d2c0);color:#141416;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;box-shadow:0 6px 14px #0008;transition:.15s;user-select:none;
+}
+.card.back{
+  background:
+    repeating-linear-gradient(45deg,#1b1b22 0 4px,#22222b 4px 8px);
+  border:1px solid #33333f;cursor:pointer;box-shadow:0 6px 14px #000a;
+}
+.card.back:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card.joker{background:linear-gradient(160deg,#2a1010,#140708);color:#e8b0b0;border:1px solid #6b2222}
+.card .rk{font-size:22px;line-height:1}
+.card .st{font-size:18px;line-height:1;margin-top:2px}
+.card .st.red{color:#b3261e}
+
+.msg{
+  margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:#12100b;
+  font-size:13.5px;color:#ddd5c4;min-height:44px;
+}
+.log{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.9;max-height:150px;overflow:auto}
+.log .hl{color:var(--gold)}
+.log .bad{color:#d24a4a}
+
+/* 绞首台 */
+.gallows{display:flex;gap:4px;align-items:flex-end;height:34px}
+.gallows i{display:block;width:9px;background:#22222a;border:1px solid #2f2f3a;height:10px}
+.gallows i.on{background:#7a1d1d;border-color:#a52b2b;height:22px}
+.gallows i.on:last-child{background:#c00}
+
+/* 遮罩 */
+.overlay{
+  position:fixed;inset:0;background:#000000e6;display:flex;align-items:center;justify-content:center;
+  z-index:50;flex-direction:column;gap:14px;padding:30px;text-align:center;
+}
+.overlay h2{font-size:34px;letter-spacing:.3em;color:var(--blood);margin:0}
+.overlay p{color:var(--dim);max-width:520px;line-height:1.9;font-size:13.5px}
+.overlay.win h2{color:var(--gold)}
+.hide{display:none!important}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">嘘喰い ／ USOGUI</div>
+  <h1>噬谎者 · 对局集</h1>
+  <p class="sub">三局。规则全部来自原作，机器人对手。你坐在桌子这一边，庄家不作声。</p>
+
+  <div id="qrbox" class="hide" style="margin-top:24px;gap:18px;align-items:center;border:1px solid var(--line);padding:16px;background:var(--panel);border-radius:3px">
+    <div style="background:#fff;padding:7px;line-height:0"><img id="qrimg" alt="QR" style="width:148px;height:148px"></div>
+    <div>
+      <div style="color:var(--gold);letter-spacing:.28em;font-size:12px">手 机 扫 这 个</div>
+      <div class="sub" id="qrurl" style="margin-top:8px;font-size:12.5px"></div>
+      <div class="sub" style="margin-top:6px;font-size:11.5px">同一 Wi-Fi 下，iPhone / 安卓都能打开</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <a class="tile" href="game1.html">
+      <div class="no">01</div>
+      <div class="jp">ハングマン</div>
+      <h3>抽鬼牌 · 绞首台</h3>
+      <p>标准抽鬼牌，不加任何东西。输一局，绳索升一格，十一格到顶。<br>纯运气——所以要一口气赌十一局。</p>
+      <div class="go">入场 →</div>
+    </a>
+
+    <a class="tile" href="game2.html">
+      <div class="no">02</div>
+      <div class="jp">血の教誨師ドティ</div>
+      <h3>血之教诲师</h3>
+      <p>各自秘密选定 1–10 的珠数，轮流报「两人总和」。<br>你报的每一个数字，都在告诉对方你手里有几颗。</p>
+      <div class="go">入场 →</div>
+    </a>
+
+    <a class="tile" href="game3.html">
+      <div class="no">03</div>
+      <div class="jp">ハンカチ落とし</div>
+      <h3>丢手帕 · 临死</h3>
+      <p>一分钟内，一个丢，一个回头。回头早了一秒，就吃满六十秒。<br>累计五分钟，注射致死。</p>
+      <div class="go">入场 →</div>
+    </a>
+
+  </div>
+
+  <hr>
+  <h2>出 场 人 物</h2>
+  <div class="portraits">
+    <figure>
+      <div class="fallback">貘</div>
+      <img src="https://static.zerochan.net/Madarame.Baku.full.1997890.jpg" alt="斑目貘" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>斑目 貘</figcaption>
+    </figure>
+    <figure>
+      <div class="fallback">梶</div>
+      <img src="https://cdn.myanimelist.net/images/characters/2/476165.jpg" alt="梶隆臣" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>梶 隆臣</figcaption>
+    </figure>
+    <figure>
+      <div class="fallback">創</div>
+      <img src="https://cdn.myanimelist.net/images/characters/16/431044.jpg" alt="切間創一" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>切間 創一</figcaption>
+    </figure>
+    <figure>
+      <div class="fallback">羅</div>
+      <img src="https://cdn.myanimelist.net/images/characters/11/435294.jpg" alt="文森拉罗" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>ヴィンセント・ラロ</figcaption>
+    </figure>
+    <figure>
+      <div class="fallback">伽</div>
+      <img src="https://cdn.myanimelist.net/images/characters/9/430758.jpg" alt="伽罗" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>伽羅</figcaption>
+    </figure>
+    <figure>
+      <div class="fallback">?</div>
+      <img src="https://cdn.myanimelist.net/images/characters/4/491026.jpg" alt="斑目貘 设定" referrerpolicy="no-referrer"
+           onerror="this.style.display='none'">
+      <figcaption>斑目 貘 ／ 设定</figcaption>
+    </figure>
+  </div>
+
+  <hr>
+  <p class="sub" style="font-size:12px">
+    图片来自 MyAnimeList 与 Zerochan 的外链，版权归 迫稔雄／集英社 所有，仅供个人浏览。<br>
+    若某张打不开，说明对方站点拒绝外链——游戏本身不受影响。
+  </p>
+
+</div>
+
+<script>
+(function(){
+  var lan = new URLSearchParams(location.search).get('lan');
+  if(!lan) return;
+  var url = 'http://' + lan + ':8000/';
+  var box = document.getElementById('qrbox');
+  box.classList.remove('hide');
+  box.style.display = 'flex';
+  document.getElementById('qrurl').textContent = url;
+  var img = document.getElementById('qrimg');
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&bgcolor=ffffff&color=000000&data=' + encodeURIComponent(url);
+  img.onerror = function(){ img.parentNode.style.display='none'; };
+})();
+</script>
+</body>
+</html>
+

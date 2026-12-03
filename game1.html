@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抽鬼牌 · 绞首台 ｜ 嘘喰い</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap');
+
+:root{
+  --bg:#08080a;
+  --panel:#121216;
+  --panel2:#17171d;
+  --line:#2b2b35;
+  --txt:#e9e5dd;
+  --dim:#948f85;
+  --gold:#c9a227;
+  --blood:#9c1c1c;
+  --ink:#5a6470;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 50% -180px, #1d1810 0%, transparent 70%),
+    radial-gradient(700px 400px at 100% 100%, #120e0e 0%, transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Serif SC","Songti SC",serif;
+  letter-spacing:.02em;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:12px;letter-spacing:.6em;color:var(--gold);opacity:.85}
+h1{font-size:30px;margin:6px 0 2px;font-weight:900;letter-spacing:.12em}
+h2{font-size:16px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:0 0 10px}
+.sub{color:var(--dim);font-size:13px;line-height:1.8}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+.btn{
+  display:inline-block;border:1px solid #3b3524;background:#17140d;color:var(--gold);
+  padding:9px 18px;font-size:13px;letter-spacing:.15em;cursor:pointer;
+  font-family:inherit;transition:.18s;border-radius:2px;
+}
+.btn:hover{background:#231d10;border-color:var(--gold)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--txt);border-color:#4a4a58}
+
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+
+/* ---------- 首页 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+.tile{
+  position:relative;border:1px solid var(--line);background:var(--panel);
+  padding:22px 20px 18px;overflow:hidden;transition:.2s;border-radius:3px;
+}
+.tile:hover{border-color:#4a3f22;transform:translateY(-2px)}
+.tile .no{position:absolute;right:14px;top:8px;font-size:44px;color:#1e1e24;font-weight:900}
+.tile h3{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.tile .jp{font-size:11px;color:var(--gold);letter-spacing:.25em;margin-bottom:10px}
+.tile p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.85}
+.tile .go{margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:.2em}
+
+.portraits{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.portraits figure{
+  margin:0;width:112px;height:150px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#191920,#0d0d10);
+}
+.portraits img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(.75) contrast(1.1);opacity:.9}
+.portraits figcaption{
+  position:absolute;left:0;right:0;bottom:0;font-size:10.5px;padding:14px 6px 5px;
+  background:linear-gradient(transparent,#000000cc);letter-spacing:.12em;text-align:center;
+}
+.portraits .fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#232330;
+}
+
+/* ---------- 通用游戏页 ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.meters{display:flex;gap:10px}
+.meter{border:1px solid var(--line);padding:7px 12px;min-width:120px;background:var(--panel)}
+.meter .k{font-size:10px;color:var(--dim);letter-spacing:.25em}
+.meter .v{font-size:20px;font-weight:900;letter-spacing:.05em}
+.meter.bad{border-color:#5a2020}
+.meter.bad .v{color:#d24a4a}
+
+.board{background:var(--panel);border:1px solid var(--line);padding:18px;margin-top:18px;border-radius:3px}
+.hand{display:flex;gap:8px;flex-wrap:wrap;min-height:96px;align-items:center}
+.card{
+  width:62px;height:92px;border-radius:4px;position:relative;
+  background:linear-gradient(160deg,#f5f1e6,#d9d2c0);color:#141416;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;box-shadow:0 6px 14px #0008;transition:.15s;user-select:none;
+}
+.card.back{
+  background:
+    repeating-linear-gradient(45deg,#1b1b22 0 4px,#22222b 4px 8px);
+  border:1px solid #33333f;cursor:pointer;box-shadow:0 6px 14px #000a;
+}
+.card.back:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card.joker{background:linear-gradient(160deg,#2a1010,#140708);color:#e8b0b0;border:1px solid #6b2222}
+.card .rk{font-size:22px;line-height:1}
+.card .st{font-size:18px;line-height:1;margin-top:2px}
+.card .st.red{color:#b3261e}
+
+.msg{
+  margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:#12100b;
+  font-size:13.5px;color:#ddd5c4;min-height:44px;
+}
+.log{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.9;max-height:150px;overflow:auto}
+.log .hl{color:var(--gold)}
+.log .bad{color:#d24a4a}
+
+/* 绞首台 */
+.gallows{display:flex;gap:4px;align-items:flex-end;height:34px}
+.gallows i{display:block;width:9px;background:#22222a;border:1px solid #2f2f3a;height:10px}
+.gallows i.on{background:#7a1d1d;border-color:#a52b2b;height:22px}
+.gallows i.on:last-child{background:#c00}
+
+/* 遮罩 */
+.overlay{
+  position:fixed;inset:0;background:#000000e6;display:flex;align-items:center;justify-content:center;
+  z-index:50;flex-direction:column;gap:14px;padding:30px;text-align:center;
+}
+.overlay h2{font-size:34px;letter-spacing:.3em;color:var(--blood);margin:0}
+.overlay p{color:var(--dim);max-width:520px;line-height:1.9;font-size:13.5px}
+.overlay.win h2{color:var(--gold)}
+.hide{display:none!important}
+
+</style>
+<style>
+  .stage{position:relative;margin-top:18px}
+  .stage::before{
+    content:"";position:fixed;right:-60px;top:120px;width:420px;height:620px;opacity:.06;
+    background:url('https://static.zerochan.net/Madarame.Baku.full.1997890.jpg') center/cover no-repeat;
+    filter:grayscale(1);pointer-events:none;z-index:0;
+  }
+  .side{position:relative;z-index:1}
+  .rowlabel{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.28em;color:var(--dim);margin-bottom:9px}
+  .rowlabel b{color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap side">
+
+  <div class="top">
+    <div>
+      <div class="brand">ハングマン ／ 廃坑</div>
+      <h1>抽鬼牌 · 绞首台</h1>
+      <p class="sub" style="margin:2px 0 0">第 <span id="roundNo">1</span> 局　·　输一局，绳索升一格</p>
+    </div>
+    <div style="text-align:right">
+      <div class="rowlabel" style="justify-content:flex-end;gap:12px"><span>绞首台 <b id="gtext">0 / 11</b></span></div>
+      <div class="gallows" id="gallows"></div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="rowlabel"><span>对 手</span><span><b id="oppCount">0</b> 张</span></div>
+    <div class="hand" id="oppHand"></div>
+  </div>
+
+  <div class="msg" id="msg">从对手手里抽一张牌。</div>
+
+  <div class="board">
+    <div class="rowlabel"><span>你</span><span><b id="youCount">0</b> 张</span></div>
+    <div class="hand" id="youHand"></div>
+  </div>
+
+  <div class="log" id="log"></div>
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" id="restart">重新开始</button>
+    <a class="btn ghost" href="index.html">返回</a>
+  </div>
+
+  <hr>
+  <details>
+    <summary class="sub" style="cursor:pointer;letter-spacing:.2em">规 则</summary>
+    <p class="sub" style="margin-top:12px">
+      53 张牌（52 张普通牌 + 1 张鬼牌），全部发完，一人 27 张、一人 26 张。<br>
+      开局各弃掉同点数的对子（4 张同点＝2 对，3 张＝1 对）。<br>
+      轮流从对方手里盲抽一张；能和自己手里的牌配成对就立刻弃掉。<br>
+      先出完牌的人赢；最后只剩鬼牌的输。<b>鬼牌不能和任何牌配对。</b><br>
+      输的人，绞索升一格。十一格到顶，死。
+    </p>
+  </details>
+
+</div>
+
+<div class="overlay hide" id="overlay">
+  <h2 id="ovTitle">死</h2>
+  <p id="ovText"></p>
+  <button class="btn" id="ovBtn">再来一局</button>
+</div>
+
+<script>
+const SUITS = ['♠','♥','♣','♦'];
+const RANK = r => r===0?'鬼':r===1?'A':r===11?'J':r===12?'Q':r===13?'K':String(r);
+
+const el = id => document.getElementById(id);
+let you=[], opp=[], turn='you', busy=false, gallows=0, round=1, over=false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function newDeck(){
+  const d=[];
+  for(let r=1;r<=13;r++) for(let s=0;s<4;s++) d.push({r,s});
+  d.push({r:0,s:0});
+  return d;
+}
+
+function discardPairs(hand){
+  const map={};
+  hand.forEach((c,i)=>{ if(c.r>0){ (map[c.r]=map[c.r]||[]).push(i); } });
+  const kill=new Set();
+  for(const k in map){
+    const arr=map[k], pairs=Math.floor(arr.length/2);
+    for(let i=0;i<pairs*2;i++) kill.add(arr[i]);
+  }
+  if(!kill.size) return 0;
+  const kept=hand.filter((c,i)=>!kill.has(i));
+  hand.length=0; kept.forEach(c=>hand.push(c));
+  return kill.size/2;
+}
+
+function log(txt, cls){
+  const d=document.createElement('div');
+  if(cls) d.className=cls;
+  d.innerHTML=txt;
+  el('log').prepend(d);
+  while(el('log').childNodes.length>26) el('log').lastChild.remove();
+}
+
+function cardFace(c){
+  const d=document.createElement('div');
+  d.className='card'+(c.r===0?' joker':'');
+  d.innerHTML = c.r===0
+    ? '<span class="rk">鬼</span>'
+    : `<span class="rk">${RANK(c.r)}</span><span class="st${c.s%2?' red':''}">${SUITS[c.s]}</span>`;
+  return d;
+}
+
+function render(){
+  el('youCount').textContent = you.length;
+  el('oppCount').textContent = opp.length;
+  el('roundNo').textContent = round;
+  el('gtext').textContent = gallows + ' / 11';
+
+  const g=el('gallows'); g.innerHTML='';
+  for(let i=0;i<11;i++){
+    const t=document.createElement('i');
+    if(i<gallows) t.className='on';
+    g.appendChild(t);
+  }
+
+  const yh=el('youHand'); yh.innerHTML='';
+  [...you].sort((a,b)=>a.r-b.r).forEach(c=>yh.appendChild(cardFace(c)));
+
+  const oh=el('oppHand'); oh.innerHTML='';
+  opp.forEach((c,i)=>{
+    const b=document.createElement('div');
+    b.className='card back';
+    if(turn==='you' && !busy && !over){ b.onclick=()=>youDraw(i); }
+    oh.appendChild(b);
+  });
+}
+
+function setMsg(t){ el('msg').innerHTML=t; }
+
+function deal(){
+  if(over) return;
+  const deck=shuffle(newDeck());
+  you=[]; opp=[];
+  deck.forEach((c,i)=>(i%2? opp : you).push(c));
+  const py=discardPairs(you), po=discardPairs(opp);
+  turn='you'; busy=false;
+  render();
+  log(`第 ${round} 局开始。你弃了 ${py} 对，对手弃了 ${po} 对。`);
+  setMsg('从对手手里抽一张牌。');
+  if(you.length===0){ endRound('you'); return; }
+  if(opp.length===0){ endRound('opp'); return; }
+}
+
+function youDraw(i){
+  if(busy||over||turn!=='you') return;
+  busy=true;
+  const card=opp.splice(i,1)[0];
+  you.push(card);
+  const before=you.length;
+  const pairs=discardPairs(you);
+  log(`你抽到 <span class="hl">${RANK(card.r)}${card.r>0?SUITS[card.s]:''}</span>${pairs?'，弃掉 '+pairs+' 对':''}。`);
+  render();
+  if(you.length===0){ endRound('you'); return; }
+  if(opp.length===0){ endRound('opp'); return; }
+  turn='opp';
+  setMsg('对手正在考虑……');
+  setTimeout(aiTurn, 620);
+}
+
+function aiTurn(){
+  if(over) return;
+  if(you.length===0){ endRound('you'); return; }
+  if(opp.length===0){ endRound('opp'); return; }
+  const i=Math.random()*you.length|0;
+  const card=you.splice(i,1)[0];
+  opp.push(card);
+  const pairs=discardPairs(opp);
+  shuffle(opp);
+  log(`对手从你手里抽走一张${pairs?'，随后弃掉 '+pairs+' 对':''}。`);
+  render();
+  if(opp.length===0){ endRound('opp'); return; }
+  if(you.length===0){ endRound('you'); return; }
+  turn='you'; busy=false;
+  setMsg('从对手手里抽一张牌。');
+}
+
+function endRound(winner){
+  busy=true;
+  gallows++;
+  const loser = winner==='you' ? '对手' : '你';
+  render();
+  log(winner==='you'
+    ? '你出完了。这局你赢。'
+    : '对手出完了。这局你输。', winner==='you'?'hl':'bad');
+  log(`绳索升一格（${gallows}/11）。`, 'bad');
+  if(gallows>=11){
+    setTimeout(()=>gameOver(winner), 500);
+    return;
+  }
+  setMsg(winner==='you' ? '你赢了这一局。绳索又紧了一格。' : '你输了这一局。绳索又紧了一格。');
+  round++;
+  setTimeout(deal, 1300);
+}
+
+function gameOver(winner){
+  over=true;
+  const win = winner==='you';
+  el('overlay').classList.remove('hide');
+  el('overlay').classList.toggle('win', win);
+  el('ovTitle').textContent = win ? '絞首台、空' : '死';
+  el('ovText').textContent = win
+    ? '十一格走完，绳索是空的。你站到了最后。'
+    : '第十一格。绳索收紧的时候，你听见自己的脖子在响。';
+  render();
+}
+
+el('restart').onclick=()=>{
+  you=[];opp=[];turn='you';busy=false;gallows=0;round=1;over=false;
+  el('overlay').classList.add('hide');
+  el('log').innerHTML='';
+  deal();
+};
+el('ovBtn').onclick=()=>el('restart').click();
+
+deal();
+</script>
+</body>
+</html>
+

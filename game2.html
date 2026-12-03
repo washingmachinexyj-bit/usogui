@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>血之教诲师 ｜ 嘘喰い</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap');
+
+:root{
+  --bg:#08080a;
+  --panel:#121216;
+  --panel2:#17171d;
+  --line:#2b2b35;
+  --txt:#e9e5dd;
+  --dim:#948f85;
+  --gold:#c9a227;
+  --blood:#9c1c1c;
+  --ink:#5a6470;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 50% -180px, #1d1810 0%, transparent 70%),
+    radial-gradient(700px 400px at 100% 100%, #120e0e 0%, transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Serif SC","Songti SC",serif;
+  letter-spacing:.02em;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:12px;letter-spacing:.6em;color:var(--gold);opacity:.85}
+h1{font-size:30px;margin:6px 0 2px;font-weight:900;letter-spacing:.12em}
+h2{font-size:16px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:0 0 10px}
+.sub{color:var(--dim);font-size:13px;line-height:1.8}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+.btn{
+  display:inline-block;border:1px solid #3b3524;background:#17140d;color:var(--gold);
+  padding:9px 18px;font-size:13px;letter-spacing:.15em;cursor:pointer;
+  font-family:inherit;transition:.18s;border-radius:2px;
+}
+.btn:hover{background:#231d10;border-color:var(--gold)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--txt);border-color:#4a4a58}
+
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+
+/* ---------- 首页 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+.tile{
+  position:relative;border:1px solid var(--line);background:var(--panel);
+  padding:22px 20px 18px;overflow:hidden;transition:.2s;border-radius:3px;
+}
+.tile:hover{border-color:#4a3f22;transform:translateY(-2px)}
+.tile .no{position:absolute;right:14px;top:8px;font-size:44px;color:#1e1e24;font-weight:900}
+.tile h3{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.tile .jp{font-size:11px;color:var(--gold);letter-spacing:.25em;margin-bottom:10px}
+.tile p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.85}
+.tile .go{margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:.2em}
+
+.portraits{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.portraits figure{
+  margin:0;width:112px;height:150px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#191920,#0d0d10);
+}
+.portraits img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(.75) contrast(1.1);opacity:.9}
+.portraits figcaption{
+  position:absolute;left:0;right:0;bottom:0;font-size:10.5px;padding:14px 6px 5px;
+  background:linear-gradient(transparent,#000000cc);letter-spacing:.12em;text-align:center;
+}
+.portraits .fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#232330;
+}
+
+/* ---------- 通用游戏页 ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.meters{display:flex;gap:10px}
+.meter{border:1px solid var(--line);padding:7px 12px;min-width:120px;background:var(--panel)}
+.meter .k{font-size:10px;color:var(--dim);letter-spacing:.25em}
+.meter .v{font-size:20px;font-weight:900;letter-spacing:.05em}
+.meter.bad{border-color:#5a2020}
+.meter.bad .v{color:#d24a4a}
+
+.board{background:var(--panel);border:1px solid var(--line);padding:18px;margin-top:18px;border-radius:3px}
+.hand{display:flex;gap:8px;flex-wrap:wrap;min-height:96px;align-items:center}
+.card{
+  width:62px;height:92px;border-radius:4px;position:relative;
+  background:linear-gradient(160deg,#f5f1e6,#d9d2c0);color:#141416;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;box-shadow:0 6px 14px #0008;transition:.15s;user-select:none;
+}
+.card.back{
+  background:
+    repeating-linear-gradient(45deg,#1b1b22 0 4px,#22222b 4px 8px);
+  border:1px solid #33333f;cursor:pointer;box-shadow:0 6px 14px #000a;
+}
+.card.back:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card.joker{background:linear-gradient(160deg,#2a1010,#140708);color:#e8b0b0;border:1px solid #6b2222}
+.card .rk{font-size:22px;line-height:1}
+.card .st{font-size:18px;line-height:1;margin-top:2px}
+.card .st.red{color:#b3261e}
+
+.msg{
+  margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:#12100b;
+  font-size:13.5px;color:#ddd5c4;min-height:44px;
+}
+.log{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.9;max-height:150px;overflow:auto}
+.log .hl{color:var(--gold)}
+.log .bad{color:#d24a4a}
+
+/* 绞首台 */
+.gallows{display:flex;gap:4px;align-items:flex-end;height:34px}
+.gallows i{display:block;width:9px;background:#22222a;border:1px solid #2f2f3a;height:10px}
+.gallows i.on{background:#7a1d1d;border-color:#a52b2b;height:22px}
+.gallows i.on:last-child{background:#c00}
+
+/* 遮罩 */
+.overlay{
+  position:fixed;inset:0;background:#000000e6;display:flex;align-items:center;justify-content:center;
+  z-index:50;flex-direction:column;gap:14px;padding:30px;text-align:center;
+}
+.overlay h2{font-size:34px;letter-spacing:.3em;color:var(--blood);margin:0}
+.overlay p{color:var(--dim);max-width:520px;line-height:1.9;font-size:13.5px}
+.overlay.win h2{color:var(--gold)}
+.hide{display:none!important}
+
+</style>
+<style>
+  .grid-num{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:6px}
+  .num{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:#101014;color:#6f6a60;
+    font-size:16px;font-weight:600;border-radius:3px;transition:.15s;user-select:none;
+  }
+  .num.ok{color:var(--txt);border-color:#3d3a2a;background:#16140d;cursor:pointer}
+  .num.ok:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .num.used{color:#4a1f1f;border-color:#3a1616;background:#160b0b;text-decoration:line-through}
+  .num.guessme{outline:1px solid var(--gold);outline-offset:2px}
+  .pick{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:16px}
+  .pick button{
+    aspect-ratio:1/1;background:#12110c;border:1px solid #3d3a2a;color:var(--txt);
+    font-family:inherit;font-size:18px;cursor:pointer;border-radius:3px;transition:.15s;
+  }
+  .pick button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .info{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--dim)}
+  .info b{color:var(--gold);font-weight:600}
+  .big{font-size:15px;letter-spacing:.2em}
+  body::before{
+    content:"";position:fixed;left:-80px;bottom:-40px;width:440px;height:640px;opacity:.055;z-index:0;
+    background:url('https://cdn.myanimelist.net/images/characters/16/431044.jpg') center top/cover no-repeat;
+    filter:grayscale(1) contrast(1.15);pointer-events:none;
+  }
+  .wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="brand">血の教誨師ドティ ／ 業の櫓</div>
+      <h1>血之教诲师</h1>
+      <p class="sub" style="margin:2px 0 0">各自 secret 选 1–10 颗珠，轮流报「两人总和」（2–20）。</p>
+    </div>
+    <div class="meters">
+      <div class="meter"><div class="k">你的珠数</div><div class="v" id="mYou">—</div></div>
+      <div class="meter"><div class="k">对手珠数</div><div class="v" id="mAI">?</div></div>
+    </div>
+  </div>
+
+  <!-- 选珠 -->
+  <div class="board" id="setup">
+    <div class="rowlabel"><span>先 选 你 的 珠 数</span><span>1 – 10</span></div>
+    <p class="sub" style="margin:0 0 6px">这个数字只有你知道。它决定“总和”的分布，也决定你能报哪些数。</p>
+    <div class="pick" id="pick"></div>
+  </div>
+
+  <!-- 对局 -->
+  <div class="board hide" id="board">
+    <div class="rowlabel"><span>报 数 盘</span><span id="turnTag">—</span></div>
+    <div class="grid-num" id="nums"></div>
+    <div class="info">
+      <span>你的可行域：<b id="youRange">—</b></span>
+      <span>对手珠数推定：<b id="aiRange">—</b></span>
+      <span>总和推定：<b id="sumRange">—</b></span>
+    </div>
+  </div>
+
+  <div class="msg" id="msg">先选一个 1–10 的数字。</div>
+  <div class="log" id="log"></div>
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" id="restart">重新开始</button>
+    <a class="btn ghost" href="index.html">返回</a>
+  </div>
+
+  <hr>
+  <details>
+    <summary class="sub" style="cursor:pointer;letter-spacing:.2em">规 则</summary>
+    <p class="sub" style="margin-top:12px">
+      ① 双方各自秘密选定 <b>1–10</b> 的珠数，只有自己知道。<br>
+      ② 总和落在 <b>2–20</b>。轮流报出你认为的总和。<br>
+      ③ 你只能报「在你视角下有可能」的数：也就是 <b>你的珠数 +1 ～ +10</b>。<br>
+      ④ 每个数字整局只能被报一次（报错即被排除，谁也再不能报）。<br>
+      ⑤ 报中总和者胜。<br><br>
+      关键在于：<b>你的每一次报数，都在替对手缩小你的珠数范围。</b><br>
+      比如你报 2，对方立刻知道你手里只有 1；你报 11，对方什么也学不到。<br>
+      11 是唯一「不管你手里是几都成立」的数字——这也是貘开局就报 11 的原因。
+    </p>
+  </details>
+
+</div>
+
+<div class="overlay hide" id="overlay">
+  <h2 id="ovTitle">—</h2>
+  <p id="ovText"></p>
+  <button class="btn" id="ovBtn">再来</button>
+</div>
+
+<script>
+const el=id=>document.getElementById(id);
+
+let nYou=0,nAI=0,T=0;
+let used=new Set();
+let aiMin=1,aiMax=10;     // 玩家对 nAI 的推定
+let youMin=1,youMax=10;   // AI 对 nYou 的推定
+let turn='you', over=false, started=false;
+
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function log(t,cls){
+  const d=document.createElement('div');
+  if(cls) d.className=cls;
+  d.innerHTML=t;
+  el('log').prepend(d);
+  while(el('log').childNodes.length>30) el('log').lastChild.remove();
+}
+
+/* ---------- 选珠 ---------- */
+const pickBox=el('pick');
+for(let i=1;i<=10;i++){
+  const b=document.createElement('button');
+  b.textContent=i;
+  b.onclick=()=>start(i);
+  pickBox.appendChild(b);
+}
+
+function start(n){
+  nYou=n;
+  nAI=rnd(1,10);
+  T=nYou+nAI;
+  used=new Set();
+  aiMin=1; aiMax=10;
+  youMin=1; youMax=10;
+  over=false; started=true;
+  el('setup').classList.add('hide');
+  el('board').classList.remove('hide');
+  el('mYou').textContent=n;
+  el('mAI').textContent='?';
+  log(`你选了 <span class="hl">${n}</span> 颗珠。`);
+  // 抽签定先手
+  turn = Math.random()<0.5 ? 'you' : 'ai';
+  log(`抽签：${turn==='you'?'你':'对手'} 先报。`, 'hl');
+  render();
+  if(turn==='ai') setTimeout(aiTurn, 900);
+}
+
+/* ---------- 渲染 ---------- */
+function feasible(n){ return [n+1, n+10]; }
+
+function render(){
+  if(!started) return;
+
+  const [lo,hi]=feasible(nYou);
+  const box=el('nums'); box.innerHTML='';
+  for(let g=2;g<=20;g++){
+    const d=document.createElement('div');
+    d.textContent=g;
+    d.className='num';
+    const inRange = g>=lo && g<=hi;
+    if(used.has(g)) d.classList.add('used');
+    else if(inRange){
+      d.classList.add('ok');
+      if(turn==='you' && !over) d.onclick=()=>youDeclare(g);
+    } else {
+      d.style.opacity=.28;
+    }
+    box.appendChild(d);
+  }
+
+  el('turnTag').textContent = over ? '结束' : (turn==='you'?'轮到你了':'对手思考中……');
+  el('msg').innerHTML = over ? '——'
+    : (turn==='you'
+        ? '轮到你报数。点一个<b>你视角下可能</b>的数字。'
+        : '对手在权衡。记住：他报的每一个数，都在缩小他的珠数范围。');
+  el('youRange').textContent = `${lo} – ${hi}`;
+  el('aiRange').textContent = (aiMin===1&&aiMax===10) ? '1 – 10（未知）' : `${aiMin} – ${aiMax}`;
+  el('sumRange').textContent = `${nYou+aiMin} – ${nYou+aiMax}`;
+}
+
+/* ---------- 宣言 ---------- */
+function youDeclare(g){
+  if(over||turn!=='you') return;
+  declare('you',g);
+}
+
+function declare(who,g){
+  used.add(g);
+  const isYou = who==='you';
+
+  if(g===T){
+    over=true;
+    log(`${isYou?'你':'对手'}报出 <span class="hl">${g}</span> —— 正解。`, isYou?'hl':'bad');
+    render();
+    setTimeout(()=>end(isYou), 700);
+    return;
+  }
+
+  // 错误：更新“宣言者的珠数”推定
+  const lo=Math.max(1,g-10), hi=Math.min(10,g-1);
+  if(isYou){ youMin=Math.max(youMin,lo); youMax=Math.min(youMax,hi); }
+  else     { aiMin=Math.max(aiMin,lo); aiMax=Math.min(aiMax,hi); }
+
+  log(`${isYou?'你':'对手'}报 <span class="hl">${g}</span> —— 不对。`, isYou?'':'hl');
+  log(`　→ ${isYou?'对手':'你'}由此可推断：${isYou?'你':'对手'}的珠数在 ${lo}–${hi} 之间。`);
+
+  turn = isYou ? 'ai' : 'you';
+  render();
+  if(turn==='ai' && !over) setTimeout(aiTurn, 850);
+}
+
+/* ---------- AI ---------- */
+function aiTurn(){
+  if(over) return;
+  const [lo,hi]=feasible(nAI);
+  const allowed=[];
+  for(let g=lo;g<=hi;g++) if(!used.has(g)) allowed.push(g);
+  if(!allowed.length){ // 理论上不会发生
+    return;
+  }
+
+  // 对 nYou 的信念
+  const cand=[];
+  for(let n=1;n<=10;n++) if(n>=youMin&&n<=youMax) cand.push(n);
+  const pn = cand.length? 1/cand.length : .1;
+
+  // 对总和的信念
+  const pT=new Array(21).fill(0);
+  cand.forEach(n=>{ pT[nAI+n]+=pn; });
+
+  // 打分：命中概率 − 泄露代价
+  let best=allowed[0], bestScore=-1e9;
+  for(const g of allowed){
+    const width=Math.min(10,g-1)-Math.max(1,g-10)+1;
+    const leak=1-width/10;
+    const score=pT[g] - 0.045*leak + Math.random()*0.003;
+    if(score>bestScore){ bestScore=score; best=g; }
+  }
+
+  log('对手在盘上按下一个数字。');
+  setTimeout(()=>declare('ai',best), 420);
+}
+
+/* ---------- 结束 ---------- */
+function end(win){
+  over=true;
+  el('overlay').classList.remove('hide');
+  el('overlay').classList.toggle('win', win);
+  el('ovTitle').textContent = win ? '正解' : '失 格';
+  el('ovText').textContent = win
+    ? `总和是 ${T}。你报中了。教诲师开锁，你可以上楼了。`
+    : `总和是 ${T}。对手先算出了你的珠数。房间锁着，血在管子里等着。`;
+  el('mAI').textContent = nAI;
+  render();
+}
+
+el('restart').onclick=()=>{
+  over=false; started=false;
+  el('overlay').classList.add('hide');
+  el('board').classList.add('hide');
+  el('setup').classList.remove('hide');
+  el('log').innerHTML='';
+  el('mYou').textContent='—'; el('mAI').textContent='?';
+  el('msg').textContent='先选一个 1–10 的数字。';
+};
+el('ovBtn').onclick=()=>el('restart').click();
+</script>
+</body>
+</html>
+

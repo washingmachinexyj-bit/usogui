@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丢手帕 · 临死 ｜ 嘘喰い</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap');
+
+:root{
+  --bg:#08080a;
+  --panel:#121216;
+  --panel2:#17171d;
+  --line:#2b2b35;
+  --txt:#e9e5dd;
+  --dim:#948f85;
+  --gold:#c9a227;
+  --blood:#9c1c1c;
+  --ink:#5a6470;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 50% -180px, #1d1810 0%, transparent 70%),
+    radial-gradient(700px 400px at 100% 100%, #120e0e 0%, transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Serif SC","Songti SC",serif;
+  letter-spacing:.02em;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:12px;letter-spacing:.6em;color:var(--gold);opacity:.85}
+h1{font-size:30px;margin:6px 0 2px;font-weight:900;letter-spacing:.12em}
+h2{font-size:16px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:0 0 10px}
+.sub{color:var(--dim);font-size:13px;line-height:1.8}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+.btn{
+  display:inline-block;border:1px solid #3b3524;background:#17140d;color:var(--gold);
+  padding:9px 18px;font-size:13px;letter-spacing:.15em;cursor:pointer;
+  font-family:inherit;transition:.18s;border-radius:2px;
+}
+.btn:hover{background:#231d10;border-color:var(--gold)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--txt);border-color:#4a4a58}
+
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:2px}
+
+/* ---------- 首页 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+.tile{
+  position:relative;border:1px solid var(--line);background:var(--panel);
+  padding:22px 20px 18px;overflow:hidden;transition:.2s;border-radius:3px;
+}
+.tile:hover{border-color:#4a3f22;transform:translateY(-2px)}
+.tile .no{position:absolute;right:14px;top:8px;font-size:44px;color:#1e1e24;font-weight:900}
+.tile h3{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.tile .jp{font-size:11px;color:var(--gold);letter-spacing:.25em;margin-bottom:10px}
+.tile p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.85}
+.tile .go{margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:.2em}
+
+.portraits{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.portraits figure{
+  margin:0;width:112px;height:150px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#191920,#0d0d10);
+}
+.portraits img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(.75) contrast(1.1);opacity:.9}
+.portraits figcaption{
+  position:absolute;left:0;right:0;bottom:0;font-size:10.5px;padding:14px 6px 5px;
+  background:linear-gradient(transparent,#000000cc);letter-spacing:.12em;text-align:center;
+}
+.portraits .fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#232330;
+}
+
+/* ---------- 通用游戏页 ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.meters{display:flex;gap:10px}
+.meter{border:1px solid var(--line);padding:7px 12px;min-width:120px;background:var(--panel)}
+.meter .k{font-size:10px;color:var(--dim);letter-spacing:.25em}
+.meter .v{font-size:20px;font-weight:900;letter-spacing:.05em}
+.meter.bad{border-color:#5a2020}
+.meter.bad .v{color:#d24a4a}
+
+.board{background:var(--panel);border:1px solid var(--line);padding:18px;margin-top:18px;border-radius:3px}
+.hand{display:flex;gap:8px;flex-wrap:wrap;min-height:96px;align-items:center}
+.card{
+  width:62px;height:92px;border-radius:4px;position:relative;
+  background:linear-gradient(160deg,#f5f1e6,#d9d2c0);color:#141416;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;box-shadow:0 6px 14px #0008;transition:.15s;user-select:none;
+}
+.card.back{
+  background:
+    repeating-linear-gradient(45deg,#1b1b22 0 4px,#22222b 4px 8px);
+  border:1px solid #33333f;cursor:pointer;box-shadow:0 6px 14px #000a;
+}
+.card.back:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card.joker{background:linear-gradient(160deg,#2a1010,#140708);color:#e8b0b0;border:1px solid #6b2222}
+.card .rk{font-size:22px;line-height:1}
+.card .st{font-size:18px;line-height:1;margin-top:2px}
+.card .st.red{color:#b3261e}
+
+.msg{
+  margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:#12100b;
+  font-size:13.5px;color:#ddd5c4;min-height:44px;
+}
+.log{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.9;max-height:150px;overflow:auto}
+.log .hl{color:var(--gold)}
+.log .bad{color:#d24a4a}
+
+/* 绞首台 */
+.gallows{display:flex;gap:4px;align-items:flex-end;height:34px}
+.gallows i{display:block;width:9px;background:#22222a;border:1px solid #2f2f3a;height:10px}
+.gallows i.on{background:#7a1d1d;border-color:#a52b2b;height:22px}
+.gallows i.on:last-child{background:#c00}
+
+/* 遮罩 */
+.overlay{
+  position:fixed;inset:0;background:#000000e6;display:flex;align-items:center;justify-content:center;
+  z-index:50;flex-direction:column;gap:14px;padding:30px;text-align:center;
+}
+.overlay h2{font-size:34px;letter-spacing:.3em;color:var(--blood);margin:0}
+.overlay p{color:var(--dim);max-width:520px;line-height:1.9;font-size:13.5px}
+.overlay.win h2{color:var(--gold)}
+.hide{display:none!important}
+
+</style>
+<style>
+  .role{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .role .badge{
+    width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:900;border:1px solid var(--line);background:#12100b;color:var(--gold);
+    letter-spacing:0;
+  }
+  .role .badge.d{color:#c46a6a;border-color:#4a2222;background:#170d0d}
+  .role .txt b{font-size:20px;letter-spacing:.15em}
+  .role .txt div{font-size:12.5px;color:var(--dim);margin-top:3px}
+
+  input[type=range]{
+    -webkit-appearance:none;width:100%;height:26px;background:transparent;margin-top:6px;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px;background:linear-gradient(90deg,#3a3222,#26262e);border-radius:2px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 3px #0006;cursor:pointer;
+  }
+  .track{position:relative;height:52px;margin-top:12px;border-bottom:1px solid var(--line)}
+  .tick{position:absolute;bottom:-1px;width:1px;height:8px;background:#333}
+  .tick span{position:absolute;bottom:10px;left:-6px;font-size:9px;color:#5c5850}
+  .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:11px;white-space:nowrap}
+  .mk .bar{display:block;width:2px;height:34px;margin:0 auto}
+  .mk.d .bar{background:#c46a6a}
+  .mk.c .bar{background:var(--gold)}
+  .mk small{display:block;font-size:9.5px;color:var(--dim);margin-top:2px}
+  .span{position:absolute;top:36px;height:10px;background:#c9a22733;border-left:1px solid #c9a227;border-right:1px solid #c9a227}
+  .verdict{margin-top:14px;font-size:14px;line-height:1.9}
+  .verdict b{color:var(--gold)}
+  .verdict .warn{color:#e35b5b}
+  .bar-meter{height:6px;background:#1b1b22;border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar-meter i{display:block;height:100%;background:linear-gradient(90deg,#7a1d1d,#c33);transition:.4s}
+  .bar-meter.safe i{background:linear-gradient(90deg,#3f3a24,#c9a227)}
+  body::before{
+    content:"";position:fixed;right:-70px;bottom:-60px;width:460px;height:660px;opacity:.05;z-index:0;
+    background:url('https://cdn.myanimelist.net/images/characters/16/431044.jpg') center top/cover no-repeat;
+    filter:grayscale(1) contrast(1.2);pointer-events:none;
+  }
+  .wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="brand">ハンカチ落とし ／ 屋形越え</div>
+      <h1>丢手帕 · 临死</h1>
+      <p class="sub" style="margin:2px 0 0">一分钟之内，一个丢，一个回头。<b>累计五分钟＝死。</b></p>
+    </div>
+    <div class="meters">
+      <div class="meter" id="mYouBox">
+        <div class="k">你</div>
+        <div class="v"><span id="mYou">0</span><small style="font-size:11px;color:var(--dim)"> / 300 秒</small></div>
+        <div class="bar-meter"><i id="barYou" style="width:0%"></i></div>
+      </div>
+      <div class="meter" id="mAIBox">
+        <div class="k">对手</div>
+        <div class="v"><span id="mAI">0</span><small style="font-size:11px;color:var(--dim)"> / 300 秒</small></div>
+        <div class="bar-meter"><i id="barAI" style="width:0%"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="role">
+      <div class="badge" id="badge">C</div>
+      <div class="txt">
+        <b id="roleName">你是 C</b>
+        <div id="roleDesc">负责回头检查。在一分钟内的任意时刻回头。</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="sub" style="font-size:11px;letter-spacing:.25em">第 <span id="roundNo">1</span> 回合</div>
+        <div class="big" id="clock" style="color:var(--dim);font-size:13px">60</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="board" id="pickBoard">
+    <div class="rowlabel"><span id="pickLabel">你 要 在 第 几 秒 行 动</span><span><b id="timeVal">30.0</b> 秒</span></div>
+    <input type="range" id="slider" min="0" max="60" step="0.5" value="30">
+    <div style="display:flex;gap:12px;align-items:center;margin-top:16px">
+      <button class="btn" id="confirm">确定</button>
+      <span class="sub" id="hint" style="font-size:11.5px"></span>
+    </div>
+  </div>
+
+  <div class="board hide" id="revealBoard">
+    <div class="rowlabel"><span>复 盘</span><span id="gapTag">—</span></div>
+    <div class="track" id="track"></div>
+    <div class="verdict" id="verdict"></div>
+    <div style="margin-top:16px"><button class="btn" id="next">下 一 回 合</button></div>
+  </div>
+
+  <div class="log" id="log"></div>
+
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost" id="restart">重新开始</button>
+    <a class="btn ghost" href="index.html">返回</a>
+  </div>
+
+  <hr>
+  <details>
+    <summary class="sub" style="cursor:pointer;letter-spacing:.2em">规 则</summary>
+    <p class="sub" style="margin-top:12px">
+      每回合 60 秒。C 负责回头检查，D 负责丢手帕。双方各自秘密选定时刻，同时揭晓。<br>
+      · C 回头时 <b>D 已经丢下</b> → C 累计 <b>回头时刻 − 丢下时刻</b> 秒。<br>
+      · C 回头时 <b>D 还没丢</b> → C 累计 <b>+60 秒</b>，并触发一次临死药注射。<br>
+      · 任意一方在 60 秒内没有行动 → 直接判整局负。<br>
+      · 累计达到 <b>300 秒</b> → 注射致死，整局负。<br>
+      C 拿不到任何信息，只能凭心理战。
+    </p>
+  </details>
+
+</div>
+
+<div class="overlay hide" id="overlay">
+  <h2 id="ovTitle">—</h2>
+  <p id="ovText"></p>
+  <button class="btn" id="ovBtn">再来</button>
+</div>
+
+<script>
+const el=id=>document.getElementById(id);
+const G=[]; for(let t=0;t<=60;t+=0.5) G.push(t);
+const COST=(c,d)=> c<d ? 60 : (c-d);
+
+let meterYou=0, meterAI=0, round=1, over=false;
+let roleYou='C';                 // 'C' 或 'D'
+let histC=[], histD=[];          // 人类作为 C / D 的历史时刻
+let phase='pick';
+let timerId=null, left=60;
+
+/* ---------- 工具 ---------- */
+function log(t,cls){
+  const d=document.createElement('div');
+  if(cls) d.className=cls;
+  d.innerHTML=t;
+  el('log').prepend(d);
+  while(el('log').childNodes.length>30) el('log').lastChild.remove();
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- 概率分布：历史 + 均匀底板 ---------- */
+function distOf(hist){
+  const p=new Array(G.length).fill(0.30/G.length);
+  let wsum=0;
+  hist.forEach((t,i)=>{ const w=Math.pow(0.82, hist.length-1-i); wsum+=w; });
+  hist.forEach((t,i)=>{
+    const w=Math.pow(0.82, hist.length-1-i);
+    const idx=Math.max(0,Math.min(G.length-1,Math.round(t*2)));
+    p[idx]+= 0.70*(w/(wsum||1));
+  });
+  const s=p.reduce((a,b)=>a+b,0)||1;
+  return p.map(x=>x/s);
+}
+
+/* ---------- AI 选时刻 ---------- */
+function aiChoose(){
+  // AI 是 D：最大化 C 的期望代价（C 是人类，用 histC）
+  if(roleYou==='C'){
+    const p=distOf(histC);
+    let best=0,bestV=-1;
+    for(let i=0;i<G.length;i++){
+      let v=0;
+      for(let j=0;j<G.length;j++) v+=p[j]*COST(G[j],G[i]);
+      v+=Math.random()*2.5;             // 微噪声
+      if(v>bestV){ bestV=v; best=i; }
+    }
+    return G[best];
+  }
+  // AI 是 C：最小化自己的期望代价（D 是人类，用 histD）
+  const p=distOf(histD);
+  let best=0,bestV=1e9;
+  for(let i=0;i<G.length;i++){
+    let v=0;
+    for(let j=0;j<G.length;j++) v+=p[j]*COST(G[i],G[j]);
+    v+=Math.random()*2.5;
+    if(v<bestV){ bestV=v; best=i; }
+  }
+  return G[best];
+}
+
+/* ---------- 回合 ---------- */
+function newRound(){
+  if(over) return;
+  phase='pick';
+  el('revealBoard').classList.add('hide');
+  el('pickBoard').classList.remove('hide');
+  el('roundNo').textContent=round;
+
+  const isC = roleYou==='C';
+  el('badge').textContent = isC?'C':'D';
+  el('badge').className = 'badge'+(isC?'':' d');
+  el('roleName').textContent = isC?'你是 C':'你是 D';
+  el('roleDesc').textContent = isC
+    ? '你负责回头检查。D 会在一分钟内的任意时刻丢下手帕。'
+    : '你负责丢手帕。C 会在一分钟内的任意时刻回头。';
+
+  el('pickLabel').textContent = isC?'你 要 在 第 几 秒 回 头':'你 要 在 第 几 秒 丢 下';
+  el('hint').textContent = isC
+    ? '越晚回头，越可能“抓个正着”；但一旦早于对方，你直接吃满 60 秒。'
+    : '拖着不丢，会逼对方误判；但拖得太久，容易被掐着点抓。';
+
+  el('slider').value = 30;
+  el('timeVal').textContent = '30.0';
+  left = 60;
+  updateClock();
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    left-=0.1;
+    if(left<=0){ clearInterval(timerId); timeoutLose(); }
+    updateClock();
+  },100);
+}
+
+function updateClock(){
+  const c=el('clock');
+  c.textContent = left>0 ? left.toFixed(1) : '0.0';
+  c.style.color = left<10 ? '#e35b5b' : 'var(--dim)';
+}
+
+el('slider').oninput=e=>{ el('timeVal').textContent=(+e.target.value).toFixed(1); };
+
+el('confirm').onclick=()=>{
+  if(phase!=='pick') return;
+  phase='wait';
+  clearInterval(timerId);
+  const t=+el('slider').value;
+  el('pickBoard').classList.add('hide');
+  el('roleDesc').textContent='对手正在决定……';
+  setTimeout(()=>resolveRound(t), 900);
+};
+
+function resolveRound(tYou){
+  const tAI=aiChoose();
+  const isC = roleYou==='C';
+  const c = isC ? tYou : tAI;
+  const d = isC ? tAI : tYou;
+
+  if(isC) histC.push(tYou); else histD.push(tYou);
+
+  const cost = COST(c,d);
+  const early = c<d;
+  const who = isC ? '你' : '对手';
+
+  if(isC) meterYou+=cost; else meterAI+=cost;
+
+  el('mYou').textContent=Math.round(meterYou);
+  el('mAI').textContent=Math.round(meterAI);
+  el('barYou').style.width=Math.min(100,meterYou/300*100)+'%';
+  el('barAI').style.width=Math.min(100,meterAI/300*100)+'%';
+
+  showReveal(c,d,cost,early,isC);
+  log(`${who}是 C。回头 ${c.toFixed(1)}s · 丢下 ${d.toFixed(1)}s · 代价 <b>${cost.toFixed(1)}s</b>`, early?'bad':'hl');
+
+  if(meterYou>=300){ setTimeout(()=>gameOver(false),1400); return; }
+  if(meterAI>=300){ setTimeout(()=>gameOver(true),1400); return; }
+}
+
+function showReveal(c,d,cost,early,isC){
+  el('revealBoard').classList.remove('hide');
+  const tr=el('track'); tr.innerHTML='';
+
+  for(let t=0;t<=60;t+=10){
+    const k=document.createElement('div');
+    k.className='tick'; k.style.left=(t/60*100)+'%';
+    k.innerHTML=`<span>${t}</span>`;
+    tr.appendChild(k);
+  }
+
+  const mkD=document.createElement('div');
+  mkD.className='mk d'; mkD.style.left=(d/60*100)+'%';
+  mkD.innerHTML=`<span class="bar"></span><small>丢下 ${d.toFixed(1)}</small>`;
+  tr.appendChild(mkD);
+
+  const mkC=document.createElement('div');
+  mkC.className='mk c'; mkC.style.left=(c/60*100)+'%';
+  mkC.innerHTML=`<span class="bar"></span><small>回头 ${c.toFixed(1)}</small>`;
+  tr.appendChild(mkC);
+
+  if(!early){
+    const sp=document.createElement('div');
+    sp.className='span';
+    sp.style.left=(d/60*100)+'%';
+    sp.style.width=Math.max(0,((c-d)/60*100))+'%';
+    tr.appendChild(sp);
+  }
+
+  el('gapTag').textContent = early ? '回头过早' : `差 ${(c-d).toFixed(1)} 秒`;
+
+  const v=el('verdict');
+  if(early){
+    v.innerHTML = `<b>${isC?'你':'对手'}</b>在第 <b>${c.toFixed(1)}</b> 秒回头——手帕还在手上。<br>
+      <span class="warn">累计 +60 秒，临死药注入。</span>`;
+  }else{
+    v.innerHTML = `<b>${isC?'你':'对手'}</b>在第 <b>${c.toFixed(1)}</b> 秒回头，手帕已经在第 <b>${d.toFixed(1)}</b> 秒落地。<br>
+      累计 <b>+${(c-d).toFixed(1)} 秒</b>。`;
+  }
+}
+
+el('next').onclick=()=>{
+  if(meterYou>=300||meterAI>=300) return;
+  round++;
+  roleYou = roleYou==='C' ? 'D' : 'C';
+  newRound();
+};
+
+function timeoutLose(){
+  over=true;
+  el('overlay').classList.remove('hide');
+  el('ovTitle').textContent='未 行 动';
+  el('ovText').textContent='一分钟过去了，你什么都没做。按规矩，整局判负。';
+}
+
+function gameOver(win){
+  over=true;
+  el('overlay').classList.remove('hide');
+  el('overlay').classList.toggle('win',win);
+  el('ovTitle').textContent = win ? '对手倒下' : '注射';
+  el('ovText').textContent = win
+    ? `对手累计到 ${Math.round(meterAI)} 秒。临死药推到底，他没有再起来。`
+    : `你累计到 ${Math.round(meterYou)} 秒。五分钟的剂量推进血管，你听见自己的心跳慢下来。`;
+}
+
+el('restart').onclick=()=>location.reload();
+el('ovBtn').onclick=()=>location.reload();
+
+/* 开局抽签定角色 */
+roleYou = Math.random()<0.5 ? 'C' : 'D';
+newRound();
+log(`抽签：你 是 <b>${roleYou==='C'?'C（回头）':'D（丢手帕）'}</b>。`);
+</script>
+</body>
+</html>
+
