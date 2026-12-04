@@ -132,6 +132,39 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .overlay.win h2{color:var(--gold)}
 .hide{display:none!important}
 
+/* ---------- 对手卡 ---------- */
+.foe{display:flex;border:1px solid var(--line);background:var(--panel);margin-top:18px;border-radius:3px;overflow:hidden;position:relative}
+.foe-img{width:140px;flex:none;position:relative;background:#0c0c10;min-height:156px}
+.foe-img img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(.9) contrast(1.15);opacity:.82;display:block}
+.foe-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,0) 45%,var(--panel) 100%)}
+.foe-meta{padding:14px 18px 14px 4px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.foe-name{font-size:18px;letter-spacing:.16em}
+.foe-name small{font-size:10.5px;color:var(--dim);letter-spacing:.18em;margin-left:9px}
+.foe-line{font-size:12.5px;color:var(--dim);line-height:1.8;min-height:44px}
+.foe-tag{position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.2em;color:#c9a227;border:1px solid #3d3520;background:#0b0a08cc;padding:2px 7px;border-radius:2px}
+
+/* ---------- 双计量条 ---------- */
+.status{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:700px){.status{grid-template-columns:1fr}}
+.pstat{border:1px solid var(--line);background:var(--panel);padding:13px 15px;border-radius:3px;transition:.3s}
+.pstat.dead{border-color:#7a1d1d;background:#150a0a}
+.pstat h4{margin:0 0 9px;font-size:11.5px;letter-spacing:.24em;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
+.pstat h4 b{color:var(--txt);letter-spacing:.1em;font-size:12px}
+.pstat .row{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:10.5px}
+.pstat .lab{width:48px;color:var(--dim);letter-spacing:.06em;flex:none}
+.pstat .bar{flex:1;height:7px;background:#191920;border-radius:4px;overflow:hidden}
+.pstat .bar i{display:block;height:100%;width:0%;transition:.4s}
+.pstat .bar.inj i{background:linear-gradient(90deg,#5e1414,#d03434)}
+.pstat .bar.pend i{background:linear-gradient(90deg,#564210,#d4a520)}
+.pstat .bar.warn{box-shadow:0 0 0 1px #7a1d1d inset;animation:pulse .9s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1px #c33 inset}}
+.pstat .num{width:66px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* ---------- 珠子 ---------- */
+.beads{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.beads i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0e2c0,#8d7a4a);box-shadow:0 0 6px #c9a22755;display:block}
+.beads i.dark{background:radial-gradient(circle at 35% 30%,#3a3a46,#15151c);box-shadow:none}
+
 </style>
 <style>
   .grid-num{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:6px}
@@ -154,9 +187,9 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
   .info b{color:var(--gold);font-weight:600}
   .big{font-size:15px;letter-spacing:.2em}
   body::before{
-    content:"";position:fixed;left:-80px;bottom:-40px;width:440px;height:640px;opacity:.055;z-index:0;
-    background:url('https://cdn.myanimelist.net/images/characters/16/431044.jpg') center top/cover no-repeat;
-    filter:grayscale(1) contrast(1.15);pointer-events:none;
+    content:"";position:fixed;left:-160px;bottom:-160px;width:780px;height:780px;opacity:.07;z-index:0;
+    background:url('https://youngjump.jp/info/usogui/images/story06_1.jpg') center/cover no-repeat;
+    filter:grayscale(1) contrast(1.2);pointer-events:none;
   }
   .wrap{position:relative;z-index:1}
 </style>
@@ -171,9 +204,18 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
       <p class="sub" style="margin:2px 0 0">各自 secret 选 1–10 颗珠，轮流报「两人总和」（2–20）。</p>
     </div>
     <div class="meters">
-      <div class="meter"><div class="k">你的珠数</div><div class="v" id="mYou">—</div></div>
+      <div class="meter"><div class="k">你的珠数</div><div class="v" id="mYou">—</div><div class="beads" id="beadsYou"></div></div>
       <div class="meter"><div class="k">对手珠数</div><div class="v" id="mAI">?</div></div>
     </div>
+  </div>
+
+  <div class="foe">
+    <div class="foe-img"><img src="https://youngjump.jp/info/usogui/images/story06_1.jpg" alt="業の櫓" referrerpolicy="no-referrer"></div>
+    <div class="foe-meta">
+      <div class="foe-name">捨隈<small>すてぐま ／ アイデアルの工作員</small></div>
+      <div class="foe-line" id="foeLine">「先报吧。你报的每一个数，都在告诉我你手里有几颗。」</div>
+    </div>
+    <div class="foe-tag">対 戦 者</div>
   </div>
 
   <!-- 选珠 -->
@@ -266,6 +308,8 @@ function start(n){
   el('board').classList.remove('hide');
   el('mYou').textContent=n;
   el('mAI').textContent='?';
+  const bh=el('beadsYou');
+  if(bh){ bh.innerHTML=''; for(let i=0;i<n;i++){ bh.appendChild(document.createElement('i')); } }
   log(`你选了 <span class="hl">${n}</span> 颗珠。`);
   // 抽签定先手
   turn = Math.random()<0.5 ? 'you' : 'ai';
@@ -305,6 +349,15 @@ function render(){
   el('youRange').textContent = `${lo} – ${hi}`;
   el('aiRange').textContent = (aiMin===1&&aiMax===10) ? '1 – 10（未知）' : `${aiMin} – ${aiMax}`;
   el('sumRange').textContent = `${nYou+aiMin} – ${nYou+aiMax}`;
+
+  const fe=document.getElementById('foeLine');
+  if(fe){
+    const span=aiMax-aiMin+1;
+    fe.textContent = over ? '「……」（他没有再看你）'
+      : (span<=1 ? '「你已经知道了。」'
+      : span<=3 ? '「你的手，比刚才稳。」'
+      : '「先报吧。你报的每一个数，都在告诉我你手里有几颗。」');
+  }
 }
 
 /* ---------- 宣言 ---------- */
